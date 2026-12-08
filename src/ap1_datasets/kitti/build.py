@@ -15,6 +15,7 @@ README.md. Existing outputs are kept; delete them to redo a step.
 """
 import argparse
 import hashlib
+import os
 import shutil
 import subprocess
 import sys
@@ -65,8 +66,10 @@ def kitti2mcap(spec, raw, date, drive, output):
         return
     print(f'kitti2mcap {date} drive {drive}', flush=True)
     part = output.with_suffix('.mcap.part')
+    # Strip pixi/ROS PYTHONPATH so uvx's isolated Python doesn't import pixi's numpy
+    env = {k: v for k, v in os.environ.items() if k != 'PYTHONPATH'}
     subprocess.run(['uvx', spec, '--date', date, '--drive', drive, '--kitti-dir', str(raw),
-                    '--output', str(part)], check=True)
+                    '--output', str(part)], env=env, check=True)
     part.rename(output)
 
 
