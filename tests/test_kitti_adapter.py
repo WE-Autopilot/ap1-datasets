@@ -116,6 +116,7 @@ def converted(tmp_path_factory):
     labels = write_tracklets(tmp / 'tracklet_labels.xml', [
         tracklet_xml('Pedestrian', 1.8, 0.6, 0.8, 0, [pose_xml(10, 2, -1.7, 0.0)] * N_FRAMES),
         tracklet_xml('Car', 1.5, 1.6, 4.0, 0, [pose_xml(20, -3, -1.6, 0)]),
+        tracklet_xml('DontCare', 1.0, 1.0, 1.0, 0, [pose_xml(15, 0, -1.5, 0)]),
     ])
     out = tmp / 'drive_ap1'
     assert adapter.main([str(next(in_bag.glob('*.mcap'))), str(out),
@@ -173,12 +174,17 @@ def test_ground_truth(converted):
     assert odom.twist.twist.linear.x == pytest.approx(10.0)
     objects = msgs['/ground_truth/objects']
     assert len(objects) == N_FRAMES
-    det, = objects[0].detections            # the car is not scored
     assert objects[0].header.frame_id == 'base_link'
-    assert det.results[0].hypothesis.class_id == 'pedestrian'
+    # Pedestrian and Car are scored; DontCare is dropped
+    by_class = {d.results[0].hypothesis.class_id: d for d in objects[0].detections}
+    assert set(by_class) == {'pedestrian', 'vehicle'}
+    det = by_class['pedestrian']
     p = det.bbox.center.position
     assert (p.x, p.y, p.z) == pytest.approx((10.81, 1.69, -1.7 + 0.9 + 0.80))
     assert any(det.results[0].pose.covariance)
+    car = by_class['vehicle']
+    cp = car.bbox.center.position
+    assert (cp.x, cp.y, cp.z) == pytest.approx((20.81, -3.31, -1.6 + 0.75 + 0.80))
 
 
 def test_provenance(converted):

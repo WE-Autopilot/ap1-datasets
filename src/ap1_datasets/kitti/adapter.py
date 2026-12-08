@@ -33,7 +33,7 @@ from ap1_datasets.kitti.lidar import XYZIRT, to_xyzirt, xyzi_from_buffer
 from ap1_datasets.kitti.tracklets import map_class, parse_tracklets, visible_in_camera
 
 CONFIG_PATH = Path(__file__).with_name('config.yaml')
-TOOL_VERSION = 1   # bump when the output changes; recorded in provenance.yaml
+TOOL_VERSION = 2   # bump when the output changes; recorded in provenance.yaml
 STREAMS = ('image', 'camera_info', 'lidar', 'imu')
 
 # Ground-truth box covariance: tracklets are hand labels, so small but never

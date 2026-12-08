@@ -29,10 +29,17 @@ One rosbag2 directory per drive:
   provenance.yaml
 ```
 
-| Drive | Duration | Labelled classes |
-|---|---|---|
-| `2011_09_26_drive_0005` | 15.8 s | Pedestrian, Cyclist, Car, Van |
-| `2011_09_26_drive_0060` | 8.0 s | Pedestrian, Cyclist, Car |
+| Drive | Category | Duration | Labelled classes |
+|---|---|---|---|
+| `2011_09_26_drive_0001` | City | 11.1 s | Car, Cyclist, Tram |
+| `2011_09_26_drive_0005` | City | 15.8 s | Pedestrian, Cyclist, Car, Van |
+| `2011_09_26_drive_0014` | City | 32.4 s | Pedestrian, Cyclist, Car, Van, Truck, Tram |
+| `2011_09_26_drive_0015` | Road | 30.7 s | Cyclist, Car, Van, Truck |
+| `2011_09_26_drive_0035` | Residential | 13.5 s | Pedestrian, Cyclist, Car, Van, Truck, Misc |
+| `2011_09_26_drive_0039` | Residential | 40.7 s | Pedestrian, Cyclist, Car, Van, Truck, Misc |
+| `2011_09_26_drive_0052` | Road | 8.0 s | Car, Van, Truck |
+| `2011_09_26_drive_0060` | Residential | 8.0 s | Pedestrian, Cyclist, Car |
+| `2011_09_26_drive_0091` | City | 35.1 s | Pedestrian, Person (sitting), Cyclist, Car, Van, Misc |
 
 ## Topics
 
@@ -56,8 +63,8 @@ One rosbag2 directory per drive:
   times from the azimuth of the counter-clockwise sweep, starting at the
   forward-facing stamp. Fine for perception, not for lidar deskewing.
 - Ground-truth classes are AP1 class strings: Pedestrian and Person (sitting)
-  are `pedestrian`, Cyclist and Misc are `unknown`; cars, vans, trucks and
-  trams are dropped. Only boxes at least partly inside the camera image are kept.
+  are `pedestrian`, Car, Van, Truck and Tram are `vehicle`, and Cyclist and Misc
+  are `unknown`. Only boxes at least partly inside the camera image are kept.
 - KITTI's map -> base_link pose is on `/ground_truth/tf`, not `/tf`. Remap it
   to `/tf` on playback when no localization runs.
 

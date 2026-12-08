@@ -3,7 +3,7 @@ import numpy as np
 import pytest
 
 from ap1_datasets.kitti import geometry as geo
-from ap1_datasets.kitti.adapter import ground_truth_boxes, sensor_tree
+from ap1_datasets.kitti.adapter import CONFIG_PATH, ground_truth_boxes, load_config, sensor_tree
 from ap1_datasets.kitti.tracklets import TRUNC_OUT_IMAGE, parse_tracklets
 
 CLASSES = {'Pedestrian': 'pedestrian', 'Cyclist': 'unknown'}
@@ -85,3 +85,13 @@ def test_sensor_tree_composes_back_to_kitti_calibration():
     assert np.allclose(composed, t_cam_opt, atol=1e-9)
     # KITTI's camera looks forward, so the camera body x axis is close to base x
     assert tree[('base_link', 'camera_link')][0, 0] > 0.99
+
+
+def test_default_config_maps_vehicle_classes():
+    classes = load_config(CONFIG_PATH)['ground_truth']['classes']
+    for kitti_cls in ('Car', 'Van', 'Truck', 'Tram'):
+        assert classes[kitti_cls] == 'vehicle'
+    for kitti_cls in ('Pedestrian', 'Person_sitting', 'Person (sitting)'):
+        assert classes[kitti_cls] == 'pedestrian'
+    for kitti_cls in ('Cyclist', 'Misc'):
+        assert classes[kitti_cls] == 'unknown'

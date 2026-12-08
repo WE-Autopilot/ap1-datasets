@@ -18,13 +18,48 @@ calib:
     sha256: e0108cfd000cf802c14ed94fba38601185c792e5640abba015a34b7a85b812e0
 
 drives:
+  # City, 11.1 s. Tracklets: Car, Cyclist, Tram.
+  - date: '2011_09_26'
+    drive: '0001'
+    sync_sha256: 7827a821ddc0a973bdf66de3a005a8825bd37c304aa9750f3c018f80d5b18458
+    tracklets_sha256: fe1a9a054f0cf24459d6637b54800b6d0c1d632fa0c6a42a1b1ae81efe4168f7
   # City, 15.8 s. Tracklets: Pedestrian, Cyclist, Car, Van.
   - date: '2011_09_26'
     drive: '0005'
     sync_sha256: eaa3635b6ad6a707a8bab53ca38567ada8c78eb743e96d558497872fa436c136
     tracklets_sha256: ae896496bcc762c4b0a489730b7d1b2a24513806f5e5bd4e2eeafffc86d486a4
-  # Residential, short. Tracklets: Pedestrian, Cyclist, Car.
+  # City, 32.4 s. Tracklets: Pedestrian, Cyclist, Car, Van, Truck, Tram.
+  - date: '2011_09_26'
+    drive: '0014'
+    sync_sha256: 2c4b4d77d4674ff0dd074ad6fa42f9eb02b210bb62aa6cd882d26084512b0771
+    tracklets_sha256: 75f03ea1caf665a59fdd8a69d5bbf6271b3e5039711a0ffbfee8f7f57f131e04
+  # Road, 30.7 s. Tracklets: Cyclist, Car, Van, Truck.
+  - date: '2011_09_26'
+    drive: '0015'
+    sync_sha256: 0d381864e65e032f5203b396ea118b28044ab25393f4f2f685b653c50e21f228
+    tracklets_sha256: 14b07f3b594a7f1d10fe0c141995677bc74bacec2f1a62f2df1ee3e5789f9633
+  # Residential, 13.5 s. Tracklets: Pedestrian, Cyclist, Car, Van, Truck, Misc.
+  - date: '2011_09_26'
+    drive: '0035'
+    sync_sha256: 5d5361114db7114bd7c6919308a71347caecc25277c0403f6abfcf5f8dc4d7f6
+    tracklets_sha256: 5b596029d9f4841f7f501b50ba635620875d3b36482113131132e57923cb9cce
+  # Residential, 40.7 s. Tracklets: Pedestrian, Cyclist, Car, Van, Truck, Misc.
+  - date: '2011_09_26'
+    drive: '0039'
+    sync_sha256: 8455614bcd2330ded68fb3b03b20fbf63ce3eab81d313cbd877bb3b5af4a9a45
+    tracklets_sha256: 00999175770e8bd27effc4e255cb8c7596d7b847a7de8cb035734368cabc9a32
+  # Road, 8.0 s. Tracklets: Car, Van, Truck.
+  - date: '2011_09_26'
+    drive: '0052'
+    sync_sha256: dab8d8681c9758f01d6e31912e3bf14633398256377543bcc5a52773954df4b1
+    tracklets_sha256: c5ae35c6867addbed6307ccd01d7857066102fe1880bdaea7c652e48da8ec0f9
+  # Residential, 8.0 s. Tracklets: Pedestrian, Cyclist, Car.
   - date: '2011_09_26'
     drive: '0060'
     sync_sha256: ec2c400397df24cf6c6d26d0b4e3bbe17793f509d8e0aad775e20601f90455e9
     tracklets_sha256: bdb928477c24bae1cee81f0554983d7e2f0ad787e94d2fd75aeebe6a537bc410
+  # City, 35.1 s. Tracklets: Pedestrian, Person (sitting), Cyclist, Car, Van, Misc.
+  - date: '2011_09_26'
+    drive: '0091'
+    sync_sha256: 52a1131b3158cd1411d450ed671fafe36e8965a1112bfaee6837edf81338b6af
+    tracklets_sha256: 0248d8aa773ae3b5cd603988653f2818e8cd2ed9606ce545e685a07f4a2d0e86

@@ -46,12 +46,15 @@ ground_truth:
   # Keep only boxes at least partly inside the camera image: requirements are
   # stated for the front camera's range and FOV.
   only_visible_in_camera: true
-  # KITTI class -> ap1_msgs/ObjectClass string. Classes not listed are not
-  # scored: Car, Van, Truck, Tram (the ODD has no vehicle agents).
+  # KITTI class -> ap1_msgs/ObjectClass string. Classes not listed are dropped.
   # ObjectClass has no cyclist constant yet, so cyclists count as unknown.
   classes:
     Pedestrian: pedestrian
     Person_sitting: pedestrian
     Person (sitting): pedestrian     # spelling in the raw devkit readme
+    Car: vehicle
+    Van: vehicle
+    Truck: vehicle
+    Tram: vehicle
     Cyclist: unknown
     Misc: unknown
